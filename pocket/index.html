@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pocket</title>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="theme-color" content="#0b4a3b">
+<style>
+/* The icon comes alive: the line climbs, throws up the guide star, and the ball opens into the app's own green.
+   The app is already loading behind it, so this adds no waiting. Drawn with plain SVG and CSS. */
+:root { --y:42%; --pop:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.16,1,.3,1); }
+* { box-sizing:border-box; margin:0; }
+body { height:100vh; overflow:hidden; background:#f1f8f5; color:#fff; font:17px/1.6 "IBM Plex Sans Thai","Sarabun","Thonburi",system-ui,sans-serif; text-align:center; }
+.ball { position:fixed; inset:0; background:radial-gradient(circle at 50% var(--y),#1b8567,#0b4a3b 300px); clip-path:circle(160vmax at calc(50% - 5px) calc(var(--y) + 5px)); animation:ball .5s var(--pop) both,open .75s cubic-bezier(.7,0,.2,1) 1.3s forwards; }
+@keyframes ball { from { clip-path:circle(50px at calc(50% - 5px) calc(var(--y) + 5px)); } to { clip-path:circle(81px at calc(50% - 5px) calc(var(--y) + 5px)); } }
+@keyframes open { to { clip-path:circle(160vmax at calc(50% - 5px) calc(var(--y) + 5px)); } }
+svg { position:fixed; left:50%; top:var(--y); width:240px; height:240px; margin:-120px 0 0 -120px; overflow:visible; }
+.line { stroke-dasharray:1 2; animation:draw .5s cubic-bezier(.5,0,.2,1) .25s backwards; }
+@keyframes draw { from { stroke-dashoffset:1; opacity:0; } 10% { opacity:1; } }
+.star, .ring, .dust circle { transform-box:fill-box; transform-origin:center; }
+.star { animation:fly .65s var(--pop) .68s backwards,shine 1.8s ease-in-out 1.6s infinite; }
+@keyframes fly { from { transform:translate(-112px,214px) rotate(-200deg) scale(0); } }
+@keyframes shine { 50% { transform:scale(1.13) rotate(10deg); } }
+.gap { animation:gone .25s 1.3s both; }
+@keyframes gone { to { opacity:0; } }
+.ring { opacity:0; animation:ring .7s var(--out) 1.12s; }
+@keyframes ring { from { transform:scale(.3); opacity:.9; } }
+.rays path { stroke-dasharray:.35 2; stroke-dashoffset:-1; opacity:0; animation:ray .5s var(--out) 1.1s backwards; }
+@keyframes ray { from { stroke-dashoffset:.35; } 99% { opacity:1; } to { opacity:0; } }
+.dust circle { animation:dust .8s var(--out) calc(1.5s + var(--i)*70ms) backwards,blink 2s ease-in-out calc(2.3s + var(--i)*230ms) infinite; }
+@keyframes dust { from { transform:scale(0); } }
+@keyframes blink { 50% { opacity:.15; } }
+#t { position:fixed; inset:calc(var(--y) + 150px) 24px auto; animation:say .6s var(--out) 1.7s backwards; }
+@keyframes say { from { opacity:0; transform:translateY(14px); } }
+a { display:inline-block; margin-top:14px; padding:10px 22px; border-radius:14px; background:#fff; color:#0b4a3b; font-weight:600; text-decoration:none; }
+@media (prefers-reduced-motion:reduce) { * { animation:none!important; } .gap { opacity:0; } }
+</style>
+<div class="ball"></div>
+<svg viewBox="0 0 1024 1024" aria-hidden="true">
+  <g class="dust" fill="#fff"><circle style="--i:0" cx="60" cy="120" r="11"/><circle style="--i:1" cx="330" cy="-40" r="8"/><circle style="--i:2" cx="1010" cy="620" r="9"/><circle style="--i:3" cx="-60" cy="520" r="8"/><circle style="--i:4" cx="980" cy="20" r="12"/><circle style="--i:5" cx="820" cy="860" r="7"/><circle style="--i:6" cx="180" cy="900" r="10"/></g>
+  <path class="line" pathLength="1" d="M292 664 416 540 514 634 604 522" fill="none" stroke="#fff" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle class="ring" cx="716" cy="308" r="300" fill="none" stroke="#f5a623" stroke-width="14"/>
+  <g class="rays" stroke="#f5a623" stroke-width="16" stroke-linecap="round"><path pathLength="1" d="M836 188 936 88"/><path pathLength="1" d="M836 428 936 528"/><path pathLength="1" d="M596 188 496 88"/></g>
+  <g class="star"><path d="M716 130Q739 285 894 308Q739 331 716 486Q693 331 538 308Q693 285 716 130Z" fill="#f5a623"/><path class="gap" d="M716 130Q739 285 894 308Q739 331 716 486Q693 331 538 308Q693 285 716 130Z" fill="#f5a623" stroke="#f1f8f5" stroke-width="76" stroke-linejoin="round" paint-order="stroke"/></g>
+</svg>
+<p id="t">กำลังเปิด…</p>
+<script>
+// First visit shows how to add the icon; the saved address ends in #go, so every later opening goes straight to the app.
+var app = 'https://script.google.com/macros/s/AKfycbzHaIp5iZBsZaLY0xtIyDi5_s4WlDYkPJR_rEdyzfI3dy4ppg1MKRMqGLiTkATl5_o/exec';
+if (location.hash === '#go') requestAnimationFrame(function () { setTimeout(function () { location.replace(app); }); }); // after the first picture; the animation runs on until the app answers
+else {
+  history.replaceState(null, '', '#go');
+  document.getElementById('t').innerHTML = 'กดปุ่มแชร์หรือเมนูของเบราว์เซอร์<br>แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"<br><a href="' + app + '">เปิดแอปเลย</a>';
+}
+</script>
+</html>
