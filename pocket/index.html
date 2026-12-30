@@ -58,11 +58,9 @@ a { display:inline-block; margin-top:14px; padding:10px; color:#c3ddd3; font-siz
 // Opened from the home screen: straight on to the app, which loads behind the animation. Opened as a link: stay here and show
 // how to add the icon. Never jump away from a link, or the icon gets added from the app's own page and shows a letter.
 var app = 'https://script.google.com/macros/s/AKfycbzHaIp5iZBsZaLY0xtIyDi5_s4WlDYkPJR_rEdyzfI3dy4ppg1MKRMqGLiTkATl5_o/exec';
-var nav = (performance.getEntriesByType('navigation')[0] || {}).type;
-if (navigator.standalone || matchMedia('(display-mode:standalone)').matches || location.hash === '#go' && nav === 'navigate')
+if (navigator.standalone || matchMedia('(display-mode:standalone)').matches)
   requestAnimationFrame(function () { setTimeout(function () { location.replace(app + '?from=icon'); }); });
 else {
-  history.replaceState(null, '', '#go'); // the address the icon keeps
   document.getElementById('t').innerHTML = '<b>เพิ่มไอคอนจากหน้านี้</b><br>กดปุ่มแชร์ แล้วเลือก<br>"เพิ่มไปยังหน้าจอโฮม"<br><a href="' + app + '">เข้าแอปโดยไม่เพิ่มไอคอน</a>';
 }
 </script>
